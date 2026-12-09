@@ -10,7 +10,7 @@
 | | nmduc2504 | TODO-3 (sự kiện ↔ nhãn frame, giá trị lạ, sự kiện chồng) + (+) MAR/kịch bản | HoaNguyen1903 |
 | | HoaNguyen1903 | TODO-4 (EAR theo từng clip) + TODO-5 (Bài 3 cấu trúc) + (+) vị trí Bài 3 | nmduc2504 |
 | | entity-solo | TODO-6 (Bài 2 mặt nạ dây) + TODO-7 (Bài 4 pose) + (+) OMS nâng cao | ptt07042005 |
-| | ptt07042005 | `ket-qua/issue_list.csv` (≥20 cờ, đủ OMS mức cao), `ket-qua/prompt_ai.md`, (+) danh tính nâng cao | entity-solo |
+| 2A202604050 | Phạm Trung Thành (ptt07042005) | `ket-qua/issue_list.csv` (≥20 cờ, đủ OMS mức cao), `ket-qua/prompt_ai.md`, (+) danh tính nâng cao | entity-solo |
 
 > Mỗi thành viên tự điền MSSV + họ tên ở bảng trên, viết `report/team/<MSSV>_<HoTen>.md` theo `mau/bao_cao_ca_nhan.md`
 > và nộp Ô 5 (`local/tu_cham_<MSSV>.csv`) riêng trên LMS.
