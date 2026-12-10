@@ -1,0 +1,7 @@
+nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,Biet duoc cac van dekhi nhan lo anh va cach xu ly,Xem lai cac van de thuong gap khi prelabel va cach xu ly
+Synthetic & domain gap,Day 17–18,2,"Hieu rang khong phai anh nao cung nen quay cung nhu nhung han che khi dung anh may tao de gan, feed hoac kiem","Xem lai cac phuong phap tang cuong du lieu, bien anh va cac luu y"
+Pipeline & active learning,Day 19,2,"Biet cach cham mau phu hop, viet QC tu dong v� pipeline cho activelearning",Xem lai cach thuc cham mau va do dac
+Road elements & SVM,Day 20,3,Hieu rang cac model hoat dong tot o nuoc khac chua chac da hoat dong tot o Viet Nam,Xem lai cac ca hiem o VN
+Gán nhãn DMS & OMS,Day 21–22,3,biet cach thuc g�n khung h�nh cho tai xe hay hanh khach,Xem lai cach tinh EARS va PERCLOS
+"Cabin: thu, đồng ý, script QC",Day 23,2,Viet duoc cong cu tim kiem tu dong cung nhu hoc cac van de ve giay phep hoac danh t�nh cua nguoi tham gia tao data,Xem lai ve quy trinh thu thap du lieu va phieu dong y
