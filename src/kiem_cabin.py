@@ -299,7 +299,35 @@ def todo4_dms_ear(L):
     Đừng dùng một ngưỡng chung 0,2 cho mọi người: thử rồi xem clip đeo kính trong lô luyện.
     Mỗi cờ là câu hỏi: nhãn sai (mắt nhắm thật) hay điểm Bài 3 sai (lóa kính)? -> mở video.
     """
-    pass
+    for clip, frames in L["frames"].items():
+        ear_open = {"mattrai": [], "matphai": []}
+        ear_by_f = {}
+        for r in frames:
+            f = int(r["frame"])
+            d = diem_dung_duoc(L, clip, f)
+            el, er = ear_mat(d, "mattrai"), ear_mat(d, "matphai")
+            ear_by_f[f] = (el, er)
+            if r["eye"] == "open":
+                if el is not None:
+                    ear_open["mattrai"].append(el)
+                if er is not None:
+                    ear_open["matphai"].append(er)
+        med_l = statistics.median(ear_open["mattrai"]) if ear_open["mattrai"] else None
+        med_r = statistics.median(ear_open["matphai"]) if ear_open["matphai"] else None
+        bad = []
+        for r in frames:
+            f = int(r["frame"])
+            el, er = ear_by_f[f]
+            is_low = (r["eye"] == "open" and (
+                (med_l is not None and el is not None and el < 0.45 * med_l) or
+                (med_r is not None and er is not None and er < 0.45 * med_r)
+            ))
+            bad.append(is_low)
+        for i0, i1 in runs(bad):
+            if i1 - i0 + 1 >= 5:
+                fs, ft = int(frames[i0]["frame"]), int(frames[i1]["frame"])
+                flag("dms", clip, f"{fs}-{ft}", "ear_vs_nhan", "tb", "DMS × Bài 3",
+                     f"eye=open nhưng EAR < 45% trung vị ({ft - fs + 1} frame)")
 
 def todo5_bai3_cau_truc(L):
     """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):
@@ -309,7 +337,38 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    loi = defaultdict(list)
+    for (clip, frame), rows in L["diem"].items():
+        by_grp = defaultdict(list)
+        present_pids = set()
+        occ_out = False
+        xs_by_pid = {}
+        for p in rows:
+            pid = int(p["point_id"])
+            by_grp[p["group"]].append(pid)
+            present_pids.add(pid)
+            if p["occluded"] == "1" and p["outside"] == "1":
+                occ_out = True
+            if p["x"] != "" and p["outside"] == "0":
+                xs_by_pid[pid] = float(p["x"])
+        if any(len(pids) != len(set(pids)) for pids in by_grp.values()):
+            loi[(clip, "trung_point_id")].append(frame)
+        if any(all(pid not in present_pids for pid in ps) for ps in SKELETON.values()):
+            loi[(clip, "thieu_skeleton")].append(frame)
+        if occ_out:
+            loi[(clip, "occ_va_out")].append(frame)
+        dao = False
+        for trai, phai in (("mattrai", "matphai"), ("longmaytrai", "longmayphai")):
+            xt = [xs_by_pid[pid] for pid in SKELETON[trai] if pid in xs_by_pid]
+            xp = [xs_by_pid[pid] for pid in SKELETON[phai] if pid in xs_by_pid]
+            if xt and xp and (sum(xt) / len(xt)) >= (sum(xp) / len(xp)):
+                dao = True
+                break
+        if dao:
+            loi[(clip, "dao_trai_phai")].append(frame)
+    for (clip, qt), frames in sorted(loi.items()):
+        for s, e in gop_frame(frames):
+            flag("dms", clip, f"{s}-{e}", qt, "cao", "Bài 3", f"{qt} tại frame {s}-{e}")
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -381,7 +440,34 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    loi = defaultdict(list)
+    for clip, frames in L["frames"].items():
+        prev_pts, prev_f = None, None
+        for r in frames:
+            f = int(r["frame"])
+            x1, y1, x2, y2 = float(r["face_x1"]), float(r["face_y1"]), float(r["face_x2"]), float(r["face_y2"])
+            fw = max(x2 - x1, 1.0)
+            pts = diem_dung_duoc(L, clip, f)
+            if any(px < x1 - 2 or px > x2 + 2 or py < y1 - 2 or py > y2 + 2 for px, py in pts.values()):
+                loi[(clip, "diem_ngoai_hop", "tb")].append(f)
+            if prev_pts is not None and f - prev_f == 1:
+                for sk_pts in SKELETON.values():
+                    sh = [math.hypot(pts[p][0] - prev_pts[p][0], pts[p][1] - prev_pts[p][1])
+                          for p in sk_pts if p in pts and p in prev_pts]
+                    if sh and (sum(sh) / len(sh)) > 0.10 * fw:
+                        loi[(clip, "nhay_diem", "tb")].append(f)
+                        break
+            ym = [pts[p][1] for p in SKELETON["mattrai"] + SKELETON["matphai"] if p in pts]
+            yn = [pts[p][1] for p in SKELETON["songmui"] if p in pts]
+            yk = [pts[p][1] for p in SKELETON["moingoai"] if p in pts]
+            if ym and yn and yk:
+                my_e, my_n, my_m = sum(ym) / len(ym), sum(yn) / len(yn), sum(yk) / len(yk)
+                if my_e >= my_n or my_n >= my_m:
+                    loi[(clip, "thu_tu_doc", "thap")].append(f)
+            prev_pts, prev_f = pts, f
+    for (clip, qt, muc), fs in sorted(loi.items()):
+        for s, e in gop_frame(fs):
+            flag("dms", clip, f"{s}-{e}", qt, muc, "Bài 3+", f"{qt} tại frame {s}-{e}")
 
 # =====================================================================
 def main():
