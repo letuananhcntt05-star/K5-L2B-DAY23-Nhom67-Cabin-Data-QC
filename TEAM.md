@@ -6,7 +6,7 @@
 
 | MSSV | Họ và tên (GitHub) | Phần việc | Người kiểm chéo |
 | --- | --- | --- | --- |
-| | letuananhcntt05-star (**nhóm trưởng**) | Setup, tích hợp `main()`, TODO-1 (phiếu đồng ý), TODO-2 (chia tập + ma trận phủ), soát fork, chốt Ô 4 | nmduc2504 |
+| 2A202604064 | Lê Tuấn Anh (letuananhcntt05-star, **nhóm trưởng**) | Setup, tích hợp `main()`, TODO-1 (phiếu đồng ý), TODO-2 (chia tập + ma trận phủ), soát fork, chốt Ô 4 | nmduc2504 |
 | 2A202604036 | Nguyen Minh Duc (nmduc2504) | TODO-3 (sự kiện ↔ nhãn frame, giá trị lạ, sự kiện chồng) + (+) MAR/kịch bản | HoaNguyen1903 |
 | 2A202604035 | Nguyễn Huy Thiên Hòa (HoaNguyen1903) | TODO-4 (EAR theo từng clip) + TODO-5 (Bài 3 cấu trúc) + (+) vị trí Bài 3 | nmduc2504 |
 | 2A202603320 | Nguyễn Thế Tùng (entity-solo) | TODO-6 (Bài 2 mặt nạ dây) + TODO-7 (Bài 4 pose) + (+) OMS nâng cao | ptt07042005 |
@@ -27,12 +27,12 @@
 
 ## Chi tiết từng phần
 
-### letuananhcntt05-star — nhóm trưởng (ĐÃ XONG phần code)
+### letuananhcntt05-star — nhóm trưởng (ĐÃ XONG)
 - [x] TODO-1 `todo1_hoso_phieu`: chỉ xét `source=real`; `thieu_phieu`, `phieu_khong_ton_tai`, `phieu_sai_nguoi`, `phieu_khong_hop_le` (thiếu tick / tick sẵn / đã rút).
 - [x] TODO-2 `todo2_hoso_chia_tap_ma_tran`: `synth_trong_test`, `ro_ri_nguoi` (doi_tuong = person_id), `o_thieu` theo `<phu_kien>|<light>`.
 - [x] Bỏ `hoso_thieu_phieu_co_ban` khỏi `main()`; sửa lỗi in tiếng Việt trên console Windows.
-- [ ] Merge code từng bạn, chạy lại lô luyện + grader sau mỗi lần merge, ghi số precision/recall vào bảng tiến độ.
-- [ ] Cuối cùng: `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`, điền Ô 4, soát `git status`.
+- [x] Merge code từng bạn, chạy lại lô luyện + grader sau mỗi lần merge, ghi số precision/recall vào bảng tiến độ.
+- [x] Cuối cùng: `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`, điền Ô 4, soát `git status`.
 
 ### nmduc2504 — DMS sự kiện (TODO-3)
 - `su_kien_vs_frame`: trong `eyes_closed` có frame `eye=open`; `yawn`/`phone` có < 1/2 frame `mouth=yawn`/`gaze=phone`.
@@ -73,3 +73,4 @@
 | Bản gốc | 30 | ~27% | ~31% | README |
 | + TODO-1, TODO-2 | 25 | 94,1% | 61,5% (16/26) | hồ sơ 11/11; còn thiếu DMS/OMS |
 | + TODO-3 … 7 (+ nâng cao) | 50 | 96,3% | 100% (26/26) | đủ 7 TODO; điểm cộng recall 5/5, precision 45,5%; CAB-B01: 74 cờ |
+| Bỏ `hoso_danh_tinh_co_ban` (cờ nhầm "GPS tắt") | 47 | 100% | 100% (26/26) | bản nộp cuối; CAB-B01: 71 cờ, quyết định lô HOLD |
