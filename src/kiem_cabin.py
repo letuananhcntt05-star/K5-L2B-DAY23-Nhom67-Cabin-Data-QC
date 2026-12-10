@@ -514,7 +514,35 @@ def todo7_bai4_pose(L):
 def tuychon_danh_tinh_nang_cao(L):
     """(+) Bắt cả 'tran.thi.binh_...' (họ phổ biến, chữ thường), toạ độ không có chữ GPS,
     biển số kiểu 30A-512.34. Và đừng cờ 'GPS tắt' — không có toạ độ thì không lộ vị trí."""
-    pass
+    ho = "nguyen|tran|le|pham|hoang|huynh|phan|vu|vo|dang|bui|ngo|duong|dinh|truong|trinh|doan"
+    ho_ngan = "ho|do|ly|mai|cao"
+    bt_ten_hoa = re.compile(r"(?<![A-Za-z0-9])[A-Z][a-z]{1,15}(?:[._-][A-Z][a-z]{1,15})+(?![A-Za-z0-9])")
+    bt_ten_ho = re.compile(
+        rf"(?<![A-Za-z0-9])(?:(?:{ho})(?:[._-][a-z]{{2,15}}){{1,3}}|(?:{ho_ngan})(?:\.[a-z]{{2,15}}){{2,3}})(?![A-Za-z0-9])",
+        re.I,
+    )
+    bt_gps = re.compile(r"(?<![\d.])(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})(?![\d.])")
+    bt_bs = re.compile(r"\b\d{2}[A-Z]{1,2}\d?-(?:\d{3}\.\d{2}|\d{4,5})\b")
+
+    for r in L["manifest"]:
+        f = r["file"]
+        for cot, text in (("file", os.path.splitext(f)[0]), ("ghi_chu", r["ghi_chu"])):
+            if not text:
+                continue
+            m_ten = bt_ten_hoa.search(text) or bt_ten_ho.search(text)
+            if m_ten:
+                flag("hoso", f, cot, "danh_tinh_ten_nang_cao", "cao", "Ô 2",
+                     f"nghi lộ tên thật trong {cot}: {m_ten.group(0)}")
+            for m_gps in bt_gps.finditer(text):
+                lat, lon = float(m_gps.group(1)), float(m_gps.group(2))
+                if -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0:
+                    flag("hoso", f, cot, "danh_tinh_gps_nang_cao", "cao", "Ô 2",
+                         f"nghi lộ toạ độ GPS trong {cot}: {m_gps.group(0)}")
+                    break
+            m_bs = bt_bs.search(text)
+            if m_bs:
+                flag("hoso", f, cot, "danh_tinh_bien_so", "cao", "Ô 2",
+                     f"nghi lộ biển số trong {cot}: {m_bs.group(0)}")
 
 def tuychon_dms_mar_kich_ban(L):
     """(+) MAR (môi trong 42/46, 44/48) cao >= 10 frame mà mouth không phải yawn; số sự kiện
