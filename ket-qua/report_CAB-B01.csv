@@ -31,6 +31,19 @@ hoso,P002,split,ro_ri_nguoi,cao,Ô 3,train: cab_2074.mp4 | test: cab_2094.mp4;ca
 hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,khau_trang × dem_ir: 7 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,khau_trang × nang_gat: 0 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,khau_trang × ham: 8 clip thật < mục tiêu 10
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,dòng 3: yawn (286-348) chỉ có 3/63 frame mouth=yawn
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,mouth=yawn liên tục 63 frame thiếu sự kiện yawn phủ >= 1/2
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,eye=closed liên tục 48 frame thiếu sự kiện eyes_closed phủ >= 1/2
+dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,cột gaze ngoài GIA_TRI: <trống>
+dms,cab_1004,92-109,su_kien_vs_frame,cao,DMS,dòng 6: eyes_closed (70-109) có 18 frame eye=open
+dms,cab_1007,156-185,chong_lan,cao,DMS,hai sự kiện eyes_closed chồng nhau: dòng 9 (150-185) và dòng 10 (156-194)
+dms,cab_1007,189-194,su_kien_vs_frame,cao,DMS,dòng 10: eyes_closed (156-194) có 6 frame eye=open
+dms,cab_1003,154-171,ear_vs_nhan,tb,DMS × Bài 3,eye=open nhưng EAR < 45% trung vị (18 frame)
+dms,cab_1004,92-109,ear_vs_nhan,tb,DMS × Bài 3,eye=open nhưng EAR < 45% trung vị (18 frame)
+dms,cab_1002,30-60,dao_trai_phai,cao,Bài 3,dao_trai_phai tại frame 30-60
+dms,cab_1005,200-209,trung_point_id,cao,Bài 3,trung_point_id tại frame 200-209
+dms,cab_1006,220-230,occ_va_out,cao,Bài 3,occ_va_out tại frame 220-230
+dms,cab_1006,20-80,thieu_skeleton,cao,Bài 3,thieu_skeleton tại frame 20-80
 oms,17,ann=117,thieu_mat_na,cao,Bài 2,ghế S2: belt=fastened nhưng thiếu mặt nạ dây chéo
 oms,19,ann=131;132,mat_na_trung,cao,Bài 2,hai mặt nạ trùng 92% diện tích mặt nạ nhỏ hơn
 oms,21,ann=146;145,mat_na_phu_tay,cao,Bài 2,mặt nạ dây chéo 146 phủ cổ tay 10 của ann 145
@@ -38,6 +51,15 @@ oms,23,ann=160,pose_dao_lr,cao,Bài 4,đảo L/R theo ảnh (vai: x(7)=391.1 >= 
 oms,26,ann=180,pose_occ_out,cao,Bài 4,điểm vừa Occluded vừa Outside: 14
 oms,28,ann=194,pose_thieu_scope,cao,Bài 4,"chỉ 5 điểm Visible, thiếu UNCERTAIN_SCOPE"
 oms,31,ann=206,thieu_pose,cao,Bài 4,person không có dòng pose nào
+hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"nghi lộ toạ độ GPS trong ghi_chu: 21.0131, 105.7768"
+hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,nghi lộ tên thật trong file: tran.thi.binh
+hoso,Nguyen_Van_An_ngap.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,nghi lộ tên thật trong file: Nguyen_Van_An
+hoso,cab_2252.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"nghi lộ toạ độ GPS trong ghi_chu: 21.0285,105.8542"
+hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,nghi lộ biển số trong ghi_chu: 30A-512.34
+dms,cab_1003,,lech_kich_ban,tb,DMS+,"DMS-03 kỳ vọng {'eyes_closed': 2}, thực tế {'eyes_closed': 1}"
+dms,cab_1005,,lech_kich_ban,tb,DMS+,"DMS-05 kỳ vọng không sự kiện, thực tế {'eyes_closed': 1}"
+dms,cab_1007,,lech_kich_ban,tb,DMS+,"DMS-07 kỳ vọng {'eyes_closed': 1}, thực tế {'eyes_closed': 2}"
+dms,cab_1008,125-175,mar_vs_nhan,tb,DMS+,"MAR >= 0.55 liên tục 51 frame nhưng mouth=closed,talk"
 oms,10,ann=63,ghe_tre_khong_tre,thap,Bài 1,ghế trẻ em S3 không có nhãn trẻ (mở ảnh: trống hay thiếu nhãn)
 oms,15,ann=107,ghe_tre_lech,tb,Bài 1,trẻ nằm trong box ghế trẻ em 106 (S4) nhưng seat=S5
 oms,18,ann=128,ghe_tre_khong_tre,thap,Bài 1,ghế trẻ em S5 không có nhãn trẻ (mở ảnh: trống hay thiếu nhãn)
@@ -45,3 +67,9 @@ oms,33,ann=219,belt_khong_can_cu,tb,Bài 1,belt=fastened nhưng hai vai không V
 oms,36,ann=237,ghe_tre_khong_tre,thap,Bài 1,ghế trẻ em S3 không có nhãn trẻ (mở ảnh: trống hay thiếu nhãn)
 oms,37,ann=242,ghe_tre_khong_tre,thap,Bài 1,ghế trẻ em S4 không có nhãn trẻ (mở ảnh: trống hay thiếu nhãn)
 oms,38,ann=246,seat_theo_hong,tb,Bài 1,"box seat=S4, hông ở S3"
+dms,cab_1001,180-181,nhay_diem,tb,Bài 3+,nhay_diem tại frame 180-181
+dms,cab_1002,30-30,nhay_diem,tb,Bài 3+,nhay_diem tại frame 30-30
+dms,cab_1002,61-61,nhay_diem,tb,Bài 3+,nhay_diem tại frame 61-61
+dms,cab_1006,122-188,thu_tu_doc,thap,Bài 3+,thu_tu_doc tại frame 122-188
+dms,cab_1007,90-90,diem_ngoai_hop,tb,Bài 3+,diem_ngoai_hop tại frame 90-90
+dms,cab_1007,90-91,nhay_diem,tb,Bài 3+,nhay_diem tại frame 90-91

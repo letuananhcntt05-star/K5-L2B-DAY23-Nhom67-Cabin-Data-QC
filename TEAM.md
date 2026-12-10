@@ -72,4 +72,4 @@
 | --- | ---: | ---: | ---: | --- |
 | Bản gốc | 30 | ~27% | ~31% | README |
 | + TODO-1, TODO-2 | 25 | 94,1% | 61,5% (16/26) | hồ sơ 11/11; còn thiếu DMS/OMS |
-| + TODO-3 … 7 | | | | mục tiêu recall ≥80%, precision ≥70% |
+| + TODO-3 … 7 (+ nâng cao) | 50 | 96,3% | 100% (26/26) | đủ 7 TODO; điểm cộng recall 5/5, precision 45,5%; CAB-B01: 74 cờ |
